@@ -1,0 +1,120 @@
+
+.page.data-v-db7790d6 {
+		min-height: 100vh;
+		background-color: #f5f5f5;
+		padding: 24rpx 24rpx 200rpx;
+		box-sizing: border-box;
+}
+.tip-bar.data-v-db7790d6 {
+		background-color: #fff8f0;
+		border-radius: 12rpx;
+		padding: 16rpx 20rpx;
+		margin-bottom: 24rpx;
+}
+.tip-txt.data-v-db7790d6 {
+		font-size: 24rpx;
+		color: #cc6600;
+		line-height: 1.45;
+}
+.addr-card.data-v-db7790d6 {
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		background-color: #ffffff;
+		border-radius: 20rpx;
+		padding: 28rpx 24rpx;
+		margin-bottom: 24rpx;
+		box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.04);
+}
+.addr-icon.data-v-db7790d6 {
+		position: relative;
+		width: 48rpx;
+		height: 48rpx;
+		flex-shrink: 0;
+		margin-right: 16rpx;
+}
+.pin-drop.data-v-db7790d6 {
+		position: absolute;
+		left: 8rpx;
+		top: 2rpx;
+		width: 32rpx;
+		height: 32rpx;
+		border: 2rpx solid #ff7a00;
+		border-radius: 50% 50% 50% 0;
+		transform: rotate(-45deg);
+		box-sizing: border-box;
+}
+.pin-dot.data-v-db7790d6 {
+		position: absolute;
+		left: 50%;
+		top: 14rpx;
+		margin-left: -6rpx;
+		width: 12rpx;
+		height: 12rpx;
+		background-color: #ff7a00;
+		border-radius: 50%;
+}
+.addr-label.data-v-db7790d6 {
+		flex: 1;
+		font-size: 30rpx;
+		color: #333333;
+}
+.addr-arrow.data-v-db7790d6 {
+		font-size: 28rpx;
+		color: #cccccc;
+		flex-shrink: 0;
+}
+.shop-card.data-v-db7790d6 {
+		background-color: #ffffff;
+		border-radius: 20rpx;
+		padding: 28rpx 24rpx;
+		box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.04);
+}
+.shop-name.data-v-db7790d6 {
+		font-size: 32rpx;
+		font-weight: 700;
+		color: #1a1a1a;
+}
+.shop-row.data-v-db7790d6 {
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		flex-wrap: wrap;
+		margin-top: 16rpx;
+}
+.shop-badge.data-v-db7790d6 {
+		font-size: 22rpx;
+		color: #ff7a00;
+		background-color: rgba(255, 122, 0, 0.12);
+		padding: 4rpx 12rpx;
+		border-radius: 8rpx;
+		margin-right: 16rpx;
+}
+.shop-hours.data-v-db7790d6 {
+		font-size: 24rpx;
+		color: #999999;
+}
+.footer.data-v-db7790d6 {
+		position: fixed;
+		left: 0;
+		right: 0;
+		bottom: 0;
+		padding: 16rpx 24rpx;
+		padding-bottom: calc(16rpx + env(safe-area-inset-bottom));
+		background-color: #ffffff;
+		box-shadow: 0 -4rpx 20rpx rgba(0, 0, 0, 0.06);
+		box-sizing: border-box;
+}
+.btn-order.data-v-db7790d6 {
+		height: 88rpx;
+		border-radius: 999rpx;
+		background-color: #ff7a00;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+}
+.btn-order-txt.data-v-db7790d6 {
+		font-size: 32rpx;
+		font-weight: 600;
+		color: #ffffff;
+}

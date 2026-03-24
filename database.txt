@@ -1,0 +1,184 @@
+================================================================================
+【说明】云开发控制台 → 数据库 → 左侧「+」新建集合。文档型数据库无固定表结构，
+      下列字段为与本项目云函数（quickstartFunctions）约定一致的字段说明。
+      环境 ID 示例：cloud1-7g1j2vyv4f47b773（以你控制台为准）。
+================================================================================
+
+--------------------------------------------------------------------------------
+一、必须创建的集合（桌号业务）
+--------------------------------------------------------------------------------
+
+【集合名称】tables
+
+【用途】存储每个桌号对应的不限制小程序码云文件 ID、扫码 scene 等。
+
+【字段约定】（首条记录可按下文「示例 JSON」添加；_id 由系统自动生成）
+
+  字段名          类型      说明
+  -------------   -------   ----------------------------------------
+  tableNo         string    桌号，业务唯一标识（查询、去重用）
+  qrCodeFileId    string    云存储返回的 fileID（二维码图片）
+  scene           string    小程序码 scene，格式 t=桌号（与微信限制一致）
+  createdAt       date      创建/更新时间（云函数内可用 serverDate）
+
+【索引管理】（控制台 → 选中 tables → 索引管理 → 添加索引）
+  建议：唯一索引，字段 tableNo，索引名可填 idx_tableNo_unique
+  （若暂不建索引，云函数仍可用 where({ tableNo }) 查询；数据量大时建议补唯一索引防重复桌号）
+
+【数据权限】（记录列表旁「数据权限」）
+  当前小程序页面未直连数据库，仅云函数读写 tables。
+  建议：选较严策略（如「仅创建者可读写」或自定义规则限制匿名读写），避免前端误开放直连；
+  云函数内 db.collection('tables') 仍可正常读写（具体以微信云开发文档「云函数操作数据库」为准）。
+
+【示例记录】（添加记录时可粘贴为 JSON，或拆成键值；_id 不要手写，由系统生成）
+
+{
+  "tableNo": "A01",
+  "qrCodeFileId": "cloud://xxxx.xxxx/tables/A01_1730000000000.png",
+  "scene": "t=A01",
+  "createdAt": { "$date": 1730000000000 }
+}
+
+说明：qrCodeFileId、createdAt 实际值在调用云函数 generateTableQr 成功后会自动写入；
+      控制台手动测试时，qrCodeFileId 可先填占位字符串，再用云函数覆盖。
+
+--------------------------------------------------------------------------------
+二、可选集合（云开发 quickstart 演示，与桌号业务无关）
+--------------------------------------------------------------------------------
+
+【集合名称】sales
+
+【用途】云函数 type：createCollection / selectRecord / updateRecord / insertRecord / deleteRecord
+
+【字段约定】
+
+  字段名     类型      说明
+  --------  -------   ----------------------------------------
+  region    string    区域，如「华东」
+  city      string    城市
+  sales     number    销量数值
+
+【数据权限】
+  同上，若不做前端直连，建议偏严；演示阶段也可临时放宽（仅开发环境）。
+
+【批量示例数据】（与云函数 createCollection 写入的四条一致，导入时可逐条添加或改格式后导入）
+
+记录 1：
+{ "region": "华东", "city": "上海", "sales": 11 }
+
+记录 2：
+{ "region": "华东", "city": "南京", "sales": 11 }
+
+记录 3：
+{ "region": "华南", "city": "广州", "sales": 22 }
+
+记录 4：
+{ "region": "华南", "city": "深圳", "sales": 22 }
+
+说明：也可不手动建 sales、不添加记录，直接部署云函数后调用 type:createCollection，由云函数创建集合并插入上述数据（集合已存在时会走 catch 仍返回 success）。
+
+--------------------------------------------------------------------------------
+三、控制台操作清单（按顺序）
+--------------------------------------------------------------------------------
+
+  1. 数据库 → 左侧 + → 集合名称填 tables → 确定。
+  2. （可选）同样方式新建 sales，或省略、交给云函数 createCollection。
+  3. tables → 索引管理 → 按需添加 tableNo 唯一索引。
+  4. 各集合 → 数据权限 → 按上文选择合适规则。
+  5. 存储与云函数部署完成后，用云函数 generateTableQr 写入真实 qrCodeFileId。
+
+--------------------------------------------------------------------------------
+四、与云函数的对应关系（便于排查）
+--------------------------------------------------------------------------------
+
+  集合      云函数 event.type（部分）
+  -------   ----------------------------------------
+  tables    generateTableQr, listTables, deleteTable
+  sales     createCollection, selectRecord, updateRecord, insertRecord, deleteRecord
+
+--------------------------------------------------------------------------------
+五、两版内容（你要的：人看 + 机用）
+--------------------------------------------------------------------------------
+
+【A. 控制台操作清单版（人看）】
+
+1) 建集合
+   - 新建 `tables`（必需）
+   - 新建 `sales`（可选；仅演示）
+
+2) 建索引（tables）
+   - 索引名：`idx_tableNo_unique`
+   - 字段：`tableNo`
+   - 类型：唯一索引
+
+3) 设权限
+   - `tables` / `sales` 都建议使用「仅创建者可读写」或同等级严格策略
+   - 当前项目由云函数读写数据库，前端不直接操作数据库
+
+4) 添加测试记录（在对应集合的“添加记录 -> JSON模式”粘贴）
+   - `tables` 示例（单条对象，不是数组）：
+     { "tableNo": "A01", "qrCodeFileId": "", "scene": "t=A01" }
+   - `sales` 示例（单条对象）：
+     { "region": "华东", "city": "上海", "sales": 11 }
+
+5) 常见报错规避
+   - `tcbPutItem InvalidParameter` 往往是把“结构说明 JSON”粘到了“添加记录”里
+   - 添加记录必须是当前集合的一条文档对象 `{...}`，不能是 `[{...}]`，更不能带 `collectionName/fields/indexes`
+
+【B. 可直接复制版（机用）】
+
+说明：下面分 3 段，分别用于不同入口，不可混用。
+
+1) 仅供文档留存（不要粘贴到“添加记录”）
+[
+  {
+    "collectionName": "tables",
+    "displayName": "桌号业务",
+    "description": "存储每个桌号对应的不限制小程序码云文件 ID、扫码 scene 等。",
+    "fields": [
+      { "name": "tableNo", "type": "string", "description": "桌号，业务唯一标识（查询、去重用）" },
+      { "name": "qrCodeFileId", "type": "string", "description": "云存储返回的 fileID（二维码图片）" },
+      { "name": "scene", "type": "string", "description": "小程序码 scene，格式 t=桌号（与微信限制一致）" },
+      { "name": "createdAt", "type": "date", "description": "创建/更新时间（云函数内可用 serverDate）" }
+    ],
+    "indexes": [
+      { "name": "idx_tableNo_unique", "field": "tableNo", "type": "unique" }
+    ],
+    "dataPermissions": {
+      "allowReadWrite": false,
+      "rules": "仅创建者可读写"
+    }
+  },
+  {
+    "collectionName": "sales",
+    "displayName": "云开发 quickstart 演示",
+    "description": "云函数 type：createCollection / selectRecord / updateRecord / insertRecord / deleteRecord",
+    "fields": [
+      { "name": "region", "type": "string", "description": "区域，如「华东」" },
+      { "name": "city", "type": "string", "description": "城市" },
+      { "name": "sales", "type": "number", "description": "销量数值" }
+    ],
+    "dataPermissions": {
+      "allowReadWrite": false,
+      "rules": "仅创建者可读写"
+    }
+  }
+]
+
+2) 可直接粘贴到 `tables` 集合「添加记录 -> JSON模式」的单条文档
+{
+  "tableNo": "A01",
+  "qrCodeFileId": "",
+  "scene": "t=A01"
+}
+
+3) 可直接粘贴到 `sales` 集合「添加记录 -> JSON模式」的单条文档
+{
+  "region": "华东",
+  "city": "上海",
+  "sales": 11
+}
+
+================================================================================
+（文件结束）
+================================================================================

@@ -1,0 +1,146 @@
+<view class="page data-v-7c2ebfa5">
+  <view class="card profile-card data-v-7c2ebfa5">
+    <view class="profile-top data-v-7c2ebfa5">
+      <button class="avatar-wrapper data-v-7c2ebfa5" open-type="chooseAvatar" bindchooseavatar="onChooseAvatar">
+        <view class="avatar data-v-7c2ebfa5">
+          <image wx:if="{{avatarUrl}}" class="avatar-img data-v-7c2ebfa5" src="{{avatarUrl}}" mode="aspectFill" />
+          <text wx:else class="avatar-mark data-v-7c2ebfa5">{{avatarMark}}</text>
+        </view>
+      </button>
+      <text class="login-tip data-v-7c2ebfa5" bindtap="{{b}}">{{u}}</text>
+      <view class="member-code data-v-7c2ebfa5" catchtap="{{a}}">
+        <view class="mc-cell data-v-7c2ebfa5" />
+        <view class="mc-cell data-v-7c2ebfa5" />
+        <view class="mc-cell data-v-7c2ebfa5" />
+        <view class="mc-cell mc-cell-accent data-v-7c2ebfa5">
+          <view class="mc-lines data-v-7c2ebfa5" />
+        </view>
+      </view>
+    </view>
+    <view class="stats-row data-v-7c2ebfa5">
+      <view class="stat-item data-v-7c2ebfa5" bindtap="{{c}}">
+        <text class="stat-num data-v-7c2ebfa5">0.00</text>
+        <text class="stat-label data-v-7c2ebfa5">余额</text>
+      </view>
+      <view class="stat-item data-v-7c2ebfa5" bindtap="{{d}}">
+        <text class="stat-num data-v-7c2ebfa5">0</text>
+        <text class="stat-label data-v-7c2ebfa5">优惠券</text>
+      </view>
+      <view class="stat-item data-v-7c2ebfa5" bindtap="{{e}}">
+        <text class="stat-num data-v-7c2ebfa5">0</text>
+        <text class="stat-label data-v-7c2ebfa5">积分</text>
+      </view>
+    </view>
+  </view>
+  <view class="card orders-card data-v-7c2ebfa5">
+    <view class="card-head data-v-7c2ebfa5">
+      <view class="card-head-left data-v-7c2ebfa5">
+        <view class="h-icon h-icon-doc data-v-7c2ebfa5">
+          <view class="h-doc-body data-v-7c2ebfa5" />
+          <view class="h-doc-line data-v-7c2ebfa5" />
+        </view>
+        <text class="card-title data-v-7c2ebfa5">我的订单</text>
+      </view>
+      <text class="card-more data-v-7c2ebfa5" bindtap="{{f}}">查看全部 &gt;</text>
+    </view>
+    <view class="order-row data-v-7c2ebfa5">
+      <view class="order-cell data-v-7c2ebfa5" bindtap="{{g}}">
+        <view class="o-icon o-wallet data-v-7c2ebfa5">
+          <view class="w-body data-v-7c2ebfa5" />
+          <view class="w-dot data-v-7c2ebfa5" />
+        </view>
+        <text class="order-label data-v-7c2ebfa5">待付款</text>
+      </view>
+      <view class="order-cell data-v-7c2ebfa5" bindtap="{{h}}">
+        <view class="o-icon o-box data-v-7c2ebfa5">
+          <view class="bx data-v-7c2ebfa5" />
+          <view class="bx-arr data-v-7c2ebfa5" />
+        </view>
+        <text class="order-label data-v-7c2ebfa5">已支付</text>
+      </view>
+      <view class="order-cell data-v-7c2ebfa5" bindtap="{{i}}">
+        <view class="o-icon o-note data-v-7c2ebfa5">
+          <view class="nt data-v-7c2ebfa5" />
+          <view class="nt-pen data-v-7c2ebfa5" />
+        </view>
+        <text class="order-label data-v-7c2ebfa5">已完成</text>
+      </view>
+      <view class="order-cell data-v-7c2ebfa5" bindtap="{{j}}">
+        <view class="o-icon o-trash data-v-7c2ebfa5">
+          <view class="tr-lid data-v-7c2ebfa5" />
+          <view class="tr-body data-v-7c2ebfa5" />
+          <view class="tr-accent data-v-7c2ebfa5" />
+        </view>
+        <text class="order-label data-v-7c2ebfa5">已取消</text>
+      </view>
+    </view>
+  </view>
+  <view class="card services-card data-v-7c2ebfa5">
+    <view class="card-head card-head-plain data-v-7c2ebfa5">
+      <view class="card-head-left data-v-7c2ebfa5">
+        <view class="h-icon h-icon-gear data-v-7c2ebfa5">
+          <view class="gr-core data-v-7c2ebfa5" />
+          <view class="gr-tooth gr-t1 data-v-7c2ebfa5" />
+          <view class="gr-tooth gr-t2 data-v-7c2ebfa5" />
+          <view class="gr-tooth gr-t3 data-v-7c2ebfa5" />
+          <view class="gr-tooth gr-t4 data-v-7c2ebfa5" />
+        </view>
+        <text class="card-title data-v-7c2ebfa5">我的服务</text>
+      </view>
+    </view>
+    <view class="svc-row svc-row-5 data-v-7c2ebfa5">
+      <view class="svc-cell data-v-7c2ebfa5" bindtap="{{k}}">
+        <view class="s-icon s-medal data-v-7c2ebfa5">
+          <view class="md-ring data-v-7c2ebfa5" />
+          <view class="md-v data-v-7c2ebfa5" />
+        </view>
+        <text class="svc-label data-v-7c2ebfa5">积分商城</text>
+      </view>
+      <view class="svc-cell data-v-7c2ebfa5" bindtap="{{l}}">
+        <view class="s-icon s-store data-v-7c2ebfa5">
+          <view class="st-roof data-v-7c2ebfa5" />
+          <view class="st-wall data-v-7c2ebfa5" />
+        </view>
+        <text class="svc-label data-v-7c2ebfa5">领券中心</text>
+      </view>
+      <view class="svc-cell data-v-7c2ebfa5" bindtap="{{m}}">
+        <view class="s-icon s-bag data-v-7c2ebfa5">
+          <view class="bg-top data-v-7c2ebfa5" />
+          <view class="bg-btm data-v-7c2ebfa5" />
+        </view>
+        <text class="svc-label data-v-7c2ebfa5">我的钱包</text>
+      </view>
+      <view class="svc-cell data-v-7c2ebfa5" bindtap="{{n}}">
+        <view class="s-icon s-ticket data-v-7c2ebfa5">
+          <view class="tk data-v-7c2ebfa5" />
+          <view class="tk-dot data-v-7c2ebfa5" />
+        </view>
+        <text class="svc-label data-v-7c2ebfa5">我的优惠券</text>
+      </view>
+      <view class="svc-cell data-v-7c2ebfa5" bindtap="{{o}}">
+        <view class="s-icon s-coins data-v-7c2ebfa5">
+          <view class="cn c1 data-v-7c2ebfa5" />
+          <view class="cn c2 data-v-7c2ebfa5" />
+          <view class="cn c3 data-v-7c2ebfa5" />
+        </view>
+        <text class="svc-label data-v-7c2ebfa5">我的积分</text>
+      </view>
+    </view>
+    <view class="svc-row svc-row-2 data-v-7c2ebfa5">
+      <view class="svc-cell svc-wide data-v-7c2ebfa5" bindtap="{{p}}">
+        <view class="s-icon s-pin data-v-7c2ebfa5">
+          <view class="pin-drop data-v-7c2ebfa5" />
+          <view class="pin-hole data-v-7c2ebfa5" />
+        </view>
+        <text class="svc-label data-v-7c2ebfa5">收货地址</text>
+      </view>
+      <view class="svc-cell svc-wide data-v-7c2ebfa5" bindtap="{{q}}">
+        <view class="s-icon s-set data-v-7c2ebfa5">
+          <view class="set-c data-v-7c2ebfa5" />
+          <view class="set-k data-v-7c2ebfa5" />
+        </view>
+        <text class="svc-label data-v-7c2ebfa5">设置</text>
+      </view>
+    </view>
+  </view>
+</view>
